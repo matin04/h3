@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ҳазфи китоб</title>
+  <style>
+    body { font-family: Arial; background: #fdf2f2; text-align: center; padding-top: 100px; }
+    .box { background: white; padding: 30px; width: 350px; margin: auto; border-radius: 12px; box-shadow: 0 0 10px #faa; }
+    button { background: red; color: white; border: none; padding: 10px 15px; border-radius: 8px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h3>Шумо мутмаин ҳастед, ки "{{ object.title }}"-ро ҳазф кардан мехоҳед?</h3>
+    <form method="post">{% csrf_token %}
+      <button type="submit">Ҳа, ҳазф шавад</button>
+      <p><a href="{% url 'book_list' %}"> Бозгашт</a></p>
+    </form>
+  </div>
+</body>
+</html>

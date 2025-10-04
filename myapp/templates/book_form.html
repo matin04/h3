@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Формаи китоб</title>
+  <style>
+    body { font-family: Arial; background: #f4f7fa; text-align: center; padding-top: 50px; }
+    form { background: white; width: 400px; margin: auto; padding: 20px; border-radius: 10px; box-shadow: 0 0 8px #bbb; }
+    input, button { width: 90%; padding: 8px; margin: 5px 0; border-radius: 6px; border: 1px solid #ccc; }
+    button { background: #007bff; color: white; cursor: pointer; border: none; }
+  </style>
+</head>
+<body>
+  <form method="post" enctype="multipart/form-data">
+    <h2> Китоб</h2>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Сабт</button>
+    <p><a href="{% url 'book_list' %}">Бозгашт</a></p>
+  </form>
+</body>
+</html>

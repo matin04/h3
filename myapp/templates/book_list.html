@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ҳама китобҳо</title>
+  <style>
+    body { font-family: Arial; background: #f9f9f9; padding: 30px; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+    .btn { background: #007bff; color: white; padding: 8px 15px; border-radius: 6px; text-decoration: none; }
+    .book { background: white; padding: 15px; margin-bottom: 10px; border-radius: 8px; box-shadow: 0 0 5px #ccc; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1> Китобҳо</h1>
+    {% if user.is_authenticated %}
+      <div>
+        <span>Салом, {{ user.username }}!</span>
+        <a class="btn" href="{% url 'book_add' %}">Илова</a>
+        <a class="btn" href="{% url 'my_books' %}">Китобҳои ман</a>
+        <a class="btn" href="{% url 'logout' %}"> Баромад</a>
+      </div>
+    {% else %}
+      <a class="btn" href="{% url 'login' %}">Ворид шудан</a>
+    {% endif %}
+  </div>
+
+  {% for book in books %}
+    <div class="book">
+      <h3><a href="{% url 'book_detail' book.pk %}">{{ book.title }}</a></h3>
+      <p>Нарх: {{ book.price }} сомонӣ</p>
+    </div>
+  {% empty %}
+    <p>Ҳоло китобҳо нестанд.</p>
+  {% endfor %}
+</body>
+</html>

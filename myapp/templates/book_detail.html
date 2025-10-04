@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ book.title }}</title>
+  <style>
+    body { font-family: Arial; background: #eef3f7; padding: 40px; }
+    .card { background: white; padding: 30px; border-radius: 12px; max-width: 400px; margin: auto; box-shadow: 0 0 10px #aaa; }
+    img { max-width: 100%; border-radius: 8px; }
+    a { text-decoration: none; color: #007bff; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    {% if book.image %}
+      <img src="{{ book.image.url }}" alt="{{ book.title }}">
+    {% endif %}
+    <h2>{{ book.title }}</h2>
+    <p>Муаллиф: {{ book.author.username }}</p>
+    <p>Нарх: {{ book.price }} сомонӣ</p>
+    <p>Миқдор: {{ book.quantity }}</p>
+    <hr>
+    <a href="{% url 'book_edit' book.pk %}">Таҳрир</a> |
+    <a href="{% url 'book_delete' book.pk %}">Ҳазф</a> |
+    <a href="{% url 'book_list' %}">Бозгашт</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Китобҳои ман</title>
+  <style>
+    body { font-family: Arial; background: #f9f9f9; padding: 30px; }
+    .book { background: white; padding: 15px; margin-bottom: 10px; border-radius: 8px; box-shadow: 0 0 5px #ccc; }
+    .btn { background: #007bff; color: white; padding: 8px 15px; border-radius: 6px; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1> Китобҳои ман</h1>
+  <a class="btn" href="{% url 'book_add' %}"> Иловаи нав</a> |
+  <a class="btn" href="{% url 'book_list' %}">Бозгашт</a>
+  <hr>
+  {% for book in books %}
+    <div class="book">
+      <h3>{{ book.title }}</h3>
+      <p>Нарх: {{ book.price }} сомонӣ</p>
+    </div>
+  {% empty %}
+    <p>Шумо то ҳол китоб надоред.</p>
+  {% endfor %}
+</body>
+</html>
